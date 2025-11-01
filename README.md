@@ -17,7 +17,36 @@ The mentor uses **LangGraph** for reasoning (goal decomposition and plan generat
 
 **Python** -- Used for developing the code
 
-**LLM** -- Gemini 2.5 Flash is used for this project.  
+**LLM** -- Gemini 2.5 Flash is used for this project.
+
+## Iteration 1 Update
+
+### Completed User Stories
+- User Story 1: Enter a high-level goal → system generates actionable subtasks ✅
+- User Story 2: View personalized night routine plan ✅
+- User Story 4: Mark tasks as complete to track progress ✅
+
+*(Remaining user stories deferred to Iteration 2)*
+
+### App Features Implemented
+- Input for high-level goals.
+- Dynamic generation of a specified number of subtasks with duration and priority.
+- Task completion tracker updates progress.
+- Streamlit interface for interactive use.
+
+### How to Run
+1. Ensure `.env` file contains `GOOGLE_API_KEY`.
+2. Install dependencies: `pip install -r requirements.txt`
+3. Run the app: `streamlit run app2.py`
+
+### Technical Notes
+- Successfully integrated LangGraph + Gemini LLM for dynamic task generation.
+- Encountered API authentication setup issues (resolved via `.env`).
+- Prototype demonstrates working goal decomposition and task tracking.
+
+### Conclusion
+Iteration 1 meets project requirements and demonstrates a working prototype with implemented user stories 1, 2, and 4.
+
 
 # **Iteration 1 Progress Report**
 
