@@ -27,7 +27,7 @@ The mentor uses **LangGraph** for reasoning (goal decomposition and plan generat
 | #2            | As a user, I want to track the completion of my subtasks so that I can monitor my progress.                                   | Teammate 2  | Completed |
 | #3            | As a user, I want the mentor to generate goal-specific recommendations based on my progress.                                  | Teammate 3  | Completed |
 
-# **Features Implemented**
+#**Features Implemented**
 
 Streamlit Interface: Interactive UI for goal input and subtask tracking.
 
