@@ -1,0 +1,17 @@
+{
+    "sleep_tasks": [
+        "Turn off screens",
+        "Meditate",
+        "Read a book",
+        "Avoid caffeine"
+    ],
+    "completed_days": {
+        "2025-11-01": "complete"
+    },
+    "motivational_quotes": [
+        "Your future self will thank you for this!",
+        "Better sleep = better life \ud83d\ude34",
+        "Small steps build strong habits \ud83d\udcaa"
+    ],
+    "last_saved": "2025-11-01"
+}

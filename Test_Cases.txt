@@ -1,0 +1,79 @@
+TC-01: Test Goal Input
+
+User Story: 1
+
+Description: Test entering a high-level goal
+
+Steps: Open the app → Enter goal "Sleep better" → Submit
+
+Expected Result: Goal is accepted and saved in the application state
+
+TC-02: Test AI-Generated Subtasks
+
+User Story: 1, 2
+
+Description: Verify the AI breaks down the goal into subtasks
+
+Steps: Enter goal "Sleep better" → Submit → Observe generated subtasks
+
+Expected Result: Subtasks like "Set a fixed bedtime," "Reduce screen time," "Create a relaxing environment" are displayed
+
+TC-03: Confirm and Edit Subtasks
+
+User Story: 2
+
+Description: Allow user to modify or remove subtasks
+
+Steps: Click "Edit" on subtasks → Rename or remove a subtask → Save
+
+Expected Result: Subtasks are updated and saved correctly
+
+TC-04: Set Bedtime and Wake-Up Time
+
+User Story: 3
+
+Description: Test setting daily sleep schedule
+
+Steps: Enter bedtime 11:00 PM and wake-up 7:00 AM → Save
+
+Expected Result: Schedule is displayed correctly in the dashboard
+
+TC-05: Mark Tasks Complete
+
+User Story: 4
+
+Description: Verify night routine checklist updates progress
+
+Steps: Check off tasks in the night routine → Observe progress bar
+
+Expected Result: Progress updates; day marked complete when all tasks are done
+
+TC-06: View Weekly Progress
+
+User Story: 5
+
+Description: Show weekly completion chart
+
+Steps: Complete tasks on multiple days → Open dashboard
+
+Expected Result: Progress chart displays completion percentage; missed days highlighted
+
+TC-07: Mentor Feedback
+
+User Story: 6
+
+Description: Provide feedback based on consistency
+
+Steps: Miss some tasks → Open mentor feedback
+
+Expected Result: Personalized suggestions or encouragement are displayed
+
+TC-08: Bedtime Reminders
+
+User Story: 7
+
+Description: Test bedtime notifications
+
+Steps: Set bedtime → Wait for reminder time
+
+Expected Result: Gentle reminder appears before bedtime

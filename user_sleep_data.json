@@ -1,0 +1,13 @@
+{
+    "sleep_tasks": [
+        "Turn off screens",
+        "Meditate",
+        "Read a book",
+        "Avoid caffeine"
+    ],
+    "completed_days": {
+        "2025-11-01": "complete"
+    },
+    "motivational_quotes": [],
+    "last_saved": "2025-11-01"
+}
