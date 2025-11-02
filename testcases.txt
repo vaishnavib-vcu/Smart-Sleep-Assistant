@@ -1,0 +1,101 @@
+Test Case Document — AI Goal Mentor (app2.py)
+---------------------------------------------
+
+Objective:
+To validate the core functionality of the AI Goal Mentor Streamlit application.
+
+Scope:
+These test cases focus on:
+1. Goal decomposition using the generate_plan() function.
+2. Error handling and edge cases.
+3. Basic session state behavior for task tracking.
+
+------------------------------------------------------------
+Test Case 1: Verify normal goal decomposition
+------------------------------------------------------------
+Test ID: TC_001
+Description: Ensure that the function generate_plan() returns a list of tasks for a valid goal.
+Precondition: GOOGLE_API_KEY is correctly set in .env.
+Input:
+    Goal: "Learn Python"
+    Max Subtasks: 3
+Expected Output:
+    - The function should return a list with 3 task strings.
+    - Each task should contain a task number and short description.
+    Example Output:
+        1. Install Python (10 min, High)
+        2. Learn variables and loops (30 min, Medium)
+        3. Build a small project (60 min, High)
+Pass Criteria:
+    - Output type: List
+    - Length: 3
+    - No errors in return message.
+
+------------------------------------------------------------
+Test Case 2: Handle LLM API failure
+------------------------------------------------------------
+Test ID: TC_002
+Description: Verify that the function handles exceptions gracefully when LLM API fails.
+Precondition: The LLM (Gemini) returns an exception.
+Input:
+    Goal: "Learn Cybersecurity"
+    Max Subtasks: 3
+Expected Output:
+    - A single list element containing an error message.
+    Example Output:
+        ["Error generating plan: Simulated API failure"]
+Pass Criteria:
+    - Output type: List
+    - First element contains text "Error generating plan".
+
+------------------------------------------------------------
+Test Case 3: Handle empty goal input
+------------------------------------------------------------
+Test ID: TC_003
+Description: Check how the system behaves when an empty goal is entered.
+Precondition: GOOGLE_API_KEY is valid.
+Input:
+    Goal: ""
+    Max Subtasks: 2
+Expected Output:
+    - Function should still return a valid list (may contain a placeholder or generic tasks).
+    - No unhandled exception should occur.
+Pass Criteria:
+    - Output type: List
+    - Does not crash or raise error.
+
+------------------------------------------------------------
+Test Case 4: Verify task completion tracking
+------------------------------------------------------------
+Test ID: TC_004
+Description: Validate that Streamlit session_state correctly tracks completed tasks.
+Precondition: Application has already generated a plan with tasks.
+Steps:
+    1. Initialize st.session_state.plan = ["Task A", "Task B"]
+    2. Initialize st.session_state.completed = set()
+    3. Mark "Task A" as completed.
+Expected Output:
+    - st.session_state.completed should contain "Task A".
+    - Marking all tasks should show 2/2 completed in progress display.
+Pass Criteria:
+    - Correct count of completed tasks.
+    - UI progress reflects the count.
+
+------------------------------------------------------------
+Test Case 5: Missing Environment Variable
+------------------------------------------------------------
+Test ID: TC_005
+Description: Ensure the app stops execution if GOOGLE_API_KEY is not found in .env.
+Precondition: Remove or comment out GOOGLE_API_KEY from .env.
+Input:
+    Launch the app via Streamlit.
+Expected Output:
+    - Streamlit should display an error message:
+      "FATAL ERROR: GOOGLE_API_KEY not set in .env"
+    - Application should stop execution immediately.
+Pass Criteria:
+    - Error message visible in UI.
+    - No further Streamlit components load after error.
+------------------------------------------------------------
+End of Test Case File
+------------------------------------------------------------
