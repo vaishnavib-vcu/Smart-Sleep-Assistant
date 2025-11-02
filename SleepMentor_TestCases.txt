@@ -1,0 +1,105 @@
+Sleep Mentor Test Cases
+
+Project: AI Goal Mentor – Iteration 1
+Branch: VaishnaviBadvane
+Features Tested: Progress Tracking (US5), Mentor Feedback (US6), Bedtime Reminders (US7)
+
+Test Case 1: Track Daily Progress (US5)
+
+Test ID: TC_US5_01
+
+Objective: Verify that daily task completion is recorded correctly.
+
+Precondition: User has a list of bedtime routine tasks.
+
+Test Steps:
+
+User completes 3 out of 5 tasks for today.
+
+System records the number of completed tasks.
+
+Expected Result: Progress for today should show 3 completed tasks.
+
+Actual Result: (To be filled after test)
+
+Status: Pass / Fail
+
+Test Case 2: Mentor Feedback for Missed Tasks (US6)
+
+Test ID: TC_US6_01
+
+Objective: Verify mentor gives feedback when tasks are missed.
+
+Precondition: User has not completed any tasks today.
+
+Test Steps:
+
+User opens mentor feedback section.
+
+System evaluates today's task completion.
+
+Expected Result: Mentor displays feedback suggesting ways to improve consistency.
+
+Actual Result: (To be filled after test)
+
+Status: Pass / Fail
+
+Test Case 3: Mentor Feedback for Completed Tasks (US6)
+
+Test ID: TC_US6_02
+
+Objective: Verify mentor gives positive feedback when tasks are completed.
+
+Precondition: User completes all bedtime routine tasks for today.
+
+Test Steps:
+
+User completes all tasks.
+
+User views mentor feedback.
+
+Expected Result: Mentor displays motivational message praising the user.
+
+Actual Result: (To be filled after test)
+
+Status: Pass / Fail
+
+Test Case 4: Set Bedtime Reminder (US7)
+
+Test ID: TC_US7_01
+
+Objective: Verify user can set bedtime reminder.
+
+Precondition: User is logged in and has bedtime preferences.
+
+Test Steps:
+
+User sets bedtime to 10:30 PM.
+
+System records the reminder and schedules notification.
+
+Expected Result: System confirms reminder is set for 10:30 PM.
+
+Actual Result: (To be filled after test)
+
+Status: Pass / Fail
+
+Test Case 5: Alert for Skipped Tasks (US7)
+
+Test ID: TC_US7_02
+
+Objective: Verify system alerts the user if tasks are skipped.
+
+Precondition: User skips multiple tasks.
+
+Test Steps:
+
+User skips 2+ tasks in the night routine.
+
+User views dashboard or notifications.
+
+Expected Result: System displays alert suggesting adjusting schedule to improve consistency.
+
+Actual Result: (To be filled after test)
+
+Status: Pass / Fail
