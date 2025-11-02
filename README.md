@@ -53,8 +53,8 @@ Ensured error handling for missing API key and empty goal input.
 | ---------- | ---------------------------------- | ---------------------------------------- |
 | #4         | Motivational feedback generation   | Deferred to Iteration 2 (enhancement)    |
 | #5         | Progress visualization with charts | Deferred to Iteration 2 (UI improvement) |
-| #10        | Implement save and load 
-                functionality for user progress   | Deferred to Iteration 2                  |
+| #10        | Implement save and load            | Deferred to Iteration 2                  |
+                                    
 
 #**Team Coordination & Challenges**
 Conducted virtual stand-up meetings twice a week.
