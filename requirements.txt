@@ -1,6 +1,28 @@
+<<<<<<< HEAD
 streamlit>=1.20.0
 pandas>=2.0.0
 python-dotenv>=1.0.0
 langgraph>=0.6.0
 langchain-core>=0.3.0
 langchain-google-genai>=2.0.0
+=======
+# === Core app framework ===
+streamlit==1.39.0
+
+# === Google Gemini (Generative AI) ===
+google-generativeai==0.8.3
+
+# === Environment variable handling ===
+python-dotenv==1.0.1
+
+# === Data & visualization ===
+pandas==2.2.3
+matplotlib==3.9.2
+
+# === Date & time utilities (used by pandas plotting) ===
+numpy==1.26.4
+
+# === Optional: if you plan to use LangChain later (Iteration 2) ===
+langchain==0.3.0
+langchain-core==0.3.2
+>>>>>>> f062fda (Add iteration 1 requirements and app.py)
