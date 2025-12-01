@@ -1,0 +1,41 @@
+{
+    "bedtime": "22:00",
+    "wake_time": "07:30",
+    "completed_days": {
+        "2025-11-26": "done",
+        "2025-11-29": "in progress"
+    },
+    "motivational_quotes": [
+        "Small steps build strong habits \ud83d\udcaa",
+        "Your future self will thank you \ud83c\udf19",
+        "Better sleep = better life \ud83d\ude34"
+    ],
+    "progress": {
+        "last_run_day": "2025-11-29"
+    },
+    "saved_routine": [],
+    "autonomy_mode": "Balanced",
+    "last_goal_input": "",
+    "last_goal_clarified": "",
+    "last_reasoning_trace": "",
+    "user_routine_tasks": [
+        {
+            "id": "task-1764462157.477035",
+            "text": "1. By 21:30, turn off all electronic screens (phone, TV, computer) and dim the lights in your bedroom.",
+            "completed": false
+        },
+        {
+            "id": "task-1764462157.47705",
+            "text": "2. From 21:30 to 21:45, complete your nightly hygiene routine (e.g., brush teeth, wash face).",
+            "completed": false
+        },
+        {
+            "id": "task-1764462157.477054",
+            "text": "3. From 21:45 until your 22:00 bedtime, engage in a relaxing activity such as reading a physical book or light stretching.",
+            "completed": false
+        }
+    ],
+    "autonomy_level": "Directive",
+    "user_autonomy": "passive",
+    "tasks_history": {}
+}
