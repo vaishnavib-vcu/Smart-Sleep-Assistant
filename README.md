@@ -1,77 +1,103 @@
-# project-smartsquad
-# [CMSC 691] AI Goal Mentor: Sleep Routine Domain
+# 🌙 Smart Sleep Assistant - Second Iteration Submission
 
-**Project Overview**
+**Course: CMSC 691**
+**Project: AI Goal Mentor (A personalized system for building and maintaining sleep habits)**
+**Iteration Due Date: December 1st, 2025**
 
-AI Goal Mentor is an intelligent assistant that helps users achieve personal development goals through decomposition, progress tracking and adaptive feedback.
+**Group Members:** Vaishnavi Badvane, Sirisha Mandha, Siddartha Kokkula
 
-For this iteration, our focus domain is **Sleep Health** -- helping users **"Sleep better and establish a consistent night routine"**
+# 1. Project Overview and Iteration 2 Summary
 
-The mentor uses **LangGraph** for reasoning (goal decomposition and plan generation) and **Streamlit** for an interactive UI. It breaks abstract goals into small, actionable tasks and lets the user confirm, modify and mark them complete.
+This project continues the development of a Smart Sleep AI mentor focusing on improving user sleep habits. The Second Iteration concentrated on improving the overall user experience, addressing reasoning robustness (handling vague input), and enhancing system predictability through better interaction design and transparency.
 
-# **Technical Stack**
+**Key Changes Implemented in Iteration 2:**
 
-**LangGraph** -- It is responsible for defining the state, managing the conversational flow, goal decomposition logic, and dynamic task replanning based on user progress.
+| Feature | Design Focus |
+| :---: | :---:|
+| Vague Goal Handling | The LLM now assesses the user's goal for actionability and provides constructive feedback for refinement if the goal is too general. |
+| Trust and Predictability Cues | Added visual indicators for AI Confidence and a persistent Mentor Autonomy setting. |
+| Explainability View | Implemented a toggleable view that shows the exact LLM prompt and the structured JSON response, making the planning process transparent. |
+| Mentor Autonomy Control | Added a "Mentor Mode" switch (Passive vs. Directive) that influences the tone and firmness of the feedback |
+| Routine Management | Added a "Clear Routine" button to allow users to easily discard all existing tasks and start fresh, improving task autonomy. |
 
-**Streamlit** -- The user interface framework, providing clean, interactive web application for user input.
 
-**Python** -- Used for developing the code
+# 2. Trust, Predictability, and Autonomy Boundaries 
 
-**LLM** -- Gemini 2.5 Flash is used for this project.  
+The core focus of Iteration 2 was to move the mentor from a black-box suggestion tool to a transparent, controllable assistant. We specifically targeted the three pillars of complex AI systems:
 
-# **Iteration 1 Progress Report**
+**Trust and Predictability by Design**
 
-| User Story ID | Description                                                                                                                   | Assigned To | Status    |
-| ------------- | ----------------------------------------------------------------------------------------------------------------------------- | ----------- | --------- |
-| #1            | As a user, I want the mentor to decompose my high-level goal into smaller actionable subtasks so I can plan achievable steps. | Teammate 1  | Completed |
-| #2            | As a user, I want to track the completion of my subtasks so that I can monitor my progress.                                   | Teammate 2  | Completed |
-| #3            | As a user, I want the mentor to generate goal-specific recommendations based on my progress.                                  | Teammate 3  | Completed |
+To build trust, we prioritized making the system's "thinking" visible. The new Explainability View shows the user exactly what contextual data (their bedtime, existing tasks, etc.) was sent to the LLM and the exact structured output it returned. This reduces uncertainty about why the AI generated a specific list. The Confidence Indicator also directly manages expectations: a "Low" confidence rating primes the user to scrutinize the output, preventing an unpredictable failure from eroding trust. We added consistency alerts (US 7) that are displayed prominently, making the system's assessment of user behavior highly predictable.
 
-#**Features Implemented**
+**Autonomy Boundaries**
 
-Streamlit Interface: Interactive UI for goal input and subtask tracking.
+We introduced the Mentor Autonomy control (Passive vs. Directive) to allow the user to define the boundary of the agent's influence.
 
-LangGraph + Gemini Integration: Decomposes user goals into subtasks using Gemini 2.5 Flash model.
+* **Directive Mode:** The mentor operates with high autonomy, providing firm, clear instructions when consistency is low ("You must simplify your routine"). This is suitable for users who want strong external pressure.
 
-Task Tracking: Users can mark subtasks as completed, with progress automatically updated.
+* **Passive Mode:** The mentor defers autonomy to the user, framing suggestions as choices ("Would you like to try simplifying your routine?"). This is suitable for users who prefer to maintain control over their routine adjustments.
 
-Environment Configuration: .env file for secure API key handling.
+This switch shifts the locus of control: the user chooses how they are mentored, thereby setting the acceptable boundary for the agent's persuasive behavior. Furthermore, the robust Task Editing (US 2) and Clear Routine features reinforce user autonomy by ensuring that the AI's suggestions are always just that—suggestions—which the user has the final authority to reject, modify, or accept.
 
-Test Cases: Created and uploaded as test_cases_app2.txt (plain text format).
+# 3. Think-Aloud Evaluation Key Insights
 
-#**Testing Summary**
+A formative think-aloud evaluation was conducted with two non-team participants to gather initial feedback on trust, predictability, and interaction design.
 
-Verified input/output for multiple goal types (health, productivity, learning).
+**Positive Quotes (What Users Found Effective or Clear)**
 
-Tested subtask generation count (max_subtasks_input).
 
-Validated that completed tasks persist in Streamlit session state.
+1. I like how it shows the confidence score—it makes the system feel more transparent.
 
-Ensured error handling for missing API key and empty goal input.
+2. This 'Clear Routine' button is great. If I mess up the generation, I don't have to delete tasks one by one.
 
-| User Story | Description                        | Reason for Deferment                     |
-| ---------- | ---------------------------------- | ---------------------------------------- |
-| #4         | Motivational feedback generation   | Deferred to Iteration 2 (enhancement)    |
-| #5         | Progress visualization with charts | Deferred to Iteration 2 (UI improvement) |
-| #10        | Implement save and load            | Deferred to Iteration 2                  |
-                                    
+3. The planning steps make sense and look easy to follow.
 
-#**Team Coordination & Challenges**
-Conducted virtual stand-up meetings twice a week.
 
-Used GitHub issues and milestones (FirstIteration) for user story tracking.
+**Negative Quotes (Revealing Confusion, Mistrust, or Unpredictability)**
 
-**Main challenges:**
+1. Sometimes the instructions feel generic.
 
-Synchronizing commits from multiple teammates.
+2. When I type a vague goal, the error message flashes but I don't see the text box clearing. I feel like I have to manually erase it and try again.
 
-Managing .env and API key visibility across machines.
+3. I'm still not sure where the AI knows my bedtime from. Is it saved? I wish it was displayed right next to the goal input.
 
-Integrating LangGraph reasoning with Gemini model responses.
 
-#**Summary**
+# 4. Planned Improvements Based on Feedback
 
-Iteration 1 successfully delivered a working prototype of the AI Goal Mentor application.
-The mentor can generate subtasks, track user progress, and respond interactively within Streamlit.
-Iteration 2 will focus on motivation features, visual analytics, and robust testing.
+* Improve personalization by adding follow-up questions for vague goals and ensuring subtasks reflect user-specific schedule data.
 
+* Enhance input validation so that vague-goal errors persist longer and the goal field visually highlights or clears to show required action.
+
+* Make bedtime/wake-up settings more visible by displaying them next to the main goal input and adding a “Last saved” label for predictability.
+
+* Expand confidence transparency by adding a small tooltip explaining how the score is calculated and allowing users to click it for reasoning details.
+
+* Add an undo option to the “Clear Routine” button and include a confirmation dialog to avoid accidental clearing.
+
+* Improve the planning UI with step indicators and small icons for task types to reinforce clarity and ease of understanding.
+
+# 5. Collaboration and Code Integration Notes
+For this iteration, our team worked collaboratively within a single application file instead of using multiple pull requests. All members contributed through shared coding sessions and meaningful commits.
+
+Team Member 2 and Team Member 3’s features—such as UI enhancements, planning logic updates, confidence display, and explainability view—were integrated directly into the main codebase.
+
+This approach allowed us to:
+
+* Avoid merge conflicts
+
+* Iterate faster
+
+* Maintain consistent logic across the single Streamlit interface
+
+* Commit history reflects shared contributions from all team members.
+
+
+# 6. Repository Structure (Iteration 2)
+/SmartSleepAI.py                     <pre> Main Streamlit app with iteration 2 logic </pre> <br>
+/docs/transcripts/                   <pre> Think-aloud transcripts (2 participants) <br> </pre>
+README.md                            <pre> Revised documentation <br> </pre>
+/issues/                             <pre> User stories <br> </pre>
+
+# 7. How to Run the App
+pip install -r requirements.txt
+streamlit run app.py
